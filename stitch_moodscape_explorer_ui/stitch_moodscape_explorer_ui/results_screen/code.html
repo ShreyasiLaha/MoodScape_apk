@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoodScape - Results</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-fixed-variant": "#474743",
+                "inverse-surface": "#303030",
+                "secondary-fixed": "#e5e2dd",
+                "surface-dim": "#dcd9d9",
+                "secondary-fixed-dim": "#c9c6c2",
+                "on-surface": "#1b1c1c",
+                "primary-fixed-dim": "#b4cdb8",
+                "inverse-primary": "#b4cdb8",
+                "on-background": "#1b1c1c",
+                "on-surface-variant": "#434843",
+                "surface-variant": "#e4e2e1",
+                "background": "#fcf9f8",
+                "on-primary-fixed": "#0b2013",
+                "surface": "#fcf9f8",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "surface-bright": "#fcf9f8",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e4e2e1",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed-variant": "#364c3c",
+                "tertiary": "#735c00",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#d0e9d4",
+                "primary-container": "#1b3022",
+                "tertiary-container": "#cba72f",
+                "on-secondary-fixed": "#1c1c19",
+                "surface-container": "#f0eded",
+                "inverse-on-surface": "#f3f0f0",
+                "outline-variant": "#c3c8c1",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f6f3f2",
+                "secondary": "#5f5e5b",
+                "primary": "#061b0e",
+                "outline": "#737973",
+                "on-tertiary-container": "#4e3d00",
+                "on-secondary-container": "#656461",
+                "on-primary-container": "#819986",
+                "tertiary-fixed-dim": "#e9c349",
+                "on-tertiary-fixed": "#241a00",
+                "on-tertiary-fixed-variant": "#574500",
+                "secondary-container": "#e5e2dd",
+                "tertiary-fixed": "#ffe088",
+                "surface-container-high": "#eae7e7",
+                "surface-tint": "#4d6453"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "20px",
+                "unit": "8px",
+                "container-max": "1280px",
+                "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                "body-lg": ["Inter"],
+                "display-lg-mobile": ["Playfair Display"],
+                "headline-md": ["Playfair Display"],
+                "headline-sm": ["Playfair Display"],
+                "display-lg": ["Playfair Display"],
+                "label-caps": ["Inter"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ambient-shadow {
+            box-shadow: 0px 10px 40px rgba(27, 48, 34, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0e9d4;
+            border-radius: 10px;
+        }
+        .bottom-sheet {
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 z-50">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">MoodScape</h1>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-1 focus:ring-tertiary-container transition-all" placeholder="Search mood or location..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="md:hidden hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-20 md:pb-0">
+<!-- Integrated Map Area -->
+<section class="relative h-[40vh] md:h-[50vh] w-full overflow-hidden">
+<img alt="Premium minimalist discovery map" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuSNf4r06ENCd5jDVbmqgipqdKw7iINLTP_5unWRY6x_s5b1gcrP7d2YWtVeQjF9epJkZZxHYl7Fjs9INBHs-mnC--3AMaWOcXblgeB1j2Ds_T3Wswo1Xjursk7cib8c0TqekHqP_Y5iBegkc56p13qVY5PxQ9V_rr-JLdAu9O6xl8rGIlV5E32hLHpXfFEbjHYoJsM1GxPNSkQk4bkay7yNAgni3cv3sp-WVDvOMVCppCS2M_9jkAZjlHmE_2muC8GiJl4XoAdzEK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent pointer-events-none"></div>
+<!-- Map Floating Interaction -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 glass-panel px-6 py-2 rounded-full ambient-shadow flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">filter_list</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">42 PLACES NEARBY</span>
+</div>
+</section>
+<!-- Results List -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<div class="flex justify-between items-baseline mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Filtered for Serenity</h2>
+<span class="text-on-surface-variant font-body-md italic">12 results found</span>
+</div>
+<!-- Bento-style Grid of Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="results-grid">
+<!-- Card 1 -->
+<article class="group bg-surface-container-lowest border border-[#E5E2DD] rounded-[24px] overflow-hidden ambient-shadow transition-transform hover:-translate-y-1 cursor-pointer" onclick="openDetails()">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A cinematic, high-end photograph of a hidden, misty forest path in the early morning. The light is soft and golden, filtering through ancient pine trees. The atmosphere is secretive and premium, with a deep green and misty beige color palette typical of a luxury travel magazine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQm3Re6rPE7t5fDKtakrYeez2EnOm6JniKkvY3jO--FEYC-CPRB_3oIywpUz3Ir4DQTwNX3lZmdxM84PnddhPzeaU0d7cCJ7NPxyu9NiVSlYfRRUcE5gXipNC45koa-dOmn36BaYksgh3aoZXBdilSQgWBLbnsJ0dgrvTrsjz9rzPIIAfC3tfgilb9-QvTSLP5_BtkqnMLPhMxI3iU39DnKeVO0mD91yQxEh_M58z05FkiXswFosZTw72oR3OmV17VqRncaUHgrVUZ"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">Secret Grove</span>
+</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-xl hover:bg-white/40 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">The Hushed Grove</h3>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-container text-sm">star</span>
+<span class="font-body-md text-on-surface">4.8</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-6 line-clamp-2">An ancient assembly of oaks hidden within the city's western edge, perfect for quiet reflection.</p>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">near_me</span> 1.2 km away
+                            </span>
+<button class="text-primary font-label-caps text-label-caps tracking-widest hover:translate-x-1 transition-transform flex items-center gap-2">
+                                DETAILS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group bg-surface-container-lowest border border-[#E5E2DD] rounded-[24px] overflow-hidden ambient-shadow transition-transform hover:-translate-y-1 cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A serene, minimalist view of a glass-like mountain lake at dawn. A thin layer of fog sits on the water's surface. The aesthetic is clean and high-end, featuring cool blues, soft greys, and misty ivory. The scene evokes a feeling of profound quiet and discovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUbtcOPcDSuj7qx-y1Xa80PPuzR2pNz5js2HBiNmwb4MMGfmAxjPMUdQ-eO1Gzpw0VACBRr1cwv2M3Pt4DscFedjmZC8R4m0PUF7eeaqLHeesdeG-PtVrAv6iuq_gAKbjF5FZH24vvZF_dFte6TNA--liBF3aYl0h3ByVc1drNMlFVuFCYDiSq1TSyqTjSvj07fQ7GQT1NeahQ_XuCFPfkcKFs3CCv8F2JgJrHVlaW3P67pa9t4r-N7JuluJsq5UcDhz87rRqWgJbO"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">Reflective Water</span>
+</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-xl hover:bg-white/40 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-white">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Mirror Inlet</h3>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-container text-sm">star</span>
+<span class="font-body-md text-on-surface">4.9</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-6 line-clamp-2">A secluded shoreline where the wind rarely reaches, creating a perfect natural mirror.</p>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">near_me</span> 3.5 km away
+                            </span>
+<button class="text-primary font-label-caps text-label-caps tracking-widest hover:translate-x-1 transition-transform flex items-center gap-2">
+                                DETAILS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group bg-surface-container-lowest border border-[#E5E2DD] rounded-[24px] overflow-hidden ambient-shadow transition-transform hover:-translate-y-1 cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An atmospheric photograph of a hidden architectural gem, perhaps a minimalist chapel or library in a dense forest. Dramatic interplay of light and shadow, featuring charcoal tones and deep green foliage. The design is modern, secretive, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDukp56JWJgVWykxmDAT25yMfXAeYAa2QwbdoPQNUHX6FhQLFcWuZdJ1620rEm1vl8fihcuAvV1YsB-aSU5Mnr4nyjvgzEZYnp6X7OvhEQrqWAwts_mZP-VHkIoubMH1Gyt7zKOmI1Po86IpdLpk5P9qbbc2C3mzC7-Bky4wu_LwvjJoDR5L3yMAcBmYHDNJb7PLGX5Y07_7IbgohuYBP7J4wQAlk_m8hQ6Gn6Ym_6fWzMjIlU4Jed-MtKCydis-BeoS-CPkb01Mv5-"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">Urban Retreat</span>
+</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-xl hover:bg-white/40 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-white">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">The Stone Solarium</h3>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-container text-sm">star</span>
+<span class="font-body-md text-on-surface">4.7</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-6 line-clamp-2">A brutalist masterpiece reclaimed by vines, offering the ultimate urban escape for reading.</p>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">near_me</span> 0.8 km away
+                            </span>
+<button class="text-primary font-label-caps text-label-caps tracking-widest hover:translate-x-1 transition-transform flex items-center gap-2">
+                                DETAILS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center" id="empty-state">
+<div class="w-64 h-64 mb-8">
+<img class="w-full h-full object-contain opacity-40" data-alt="A delicate, minimalist line-art illustration of a single leaf with dew drops on it, floating in a vast white space. The style is Japanese-inspired, premium, and calm, using a charcoal and gold color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjFaia35AQl5tHegT1JWo1Y6i2UmCFHmkB4Pd15tcod7uwP0J3cwKK846rWABw6VjXZ8ia-fEpdUK6ahVEUa1xqegOZ2pStyz8SEHP67skEDU0Mr-zmE7gWx1Yh33mO7XPRoFmdZvvY2vCH2-8kgJno3xk6oLTZd5tzblxkF0pSfu5WaXXWk3YBOEv5SuFk1Td6N0OB6tBVmmHJmE6pNENCWrQNnE3Vsxeh_05lBslfVgjAkBcfjk2O4TXx40nFSTyYzA3pdNryEsh"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">No hidden places found yet</h3>
+<p class="text-on-surface-variant font-body-md max-w-sm">Try adjusting your mood filters or explore a wider area to discover something new.</p>
+<button class="mt-8 bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:shadow-lg transition-shadow">RESET FILTERS</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center py-3 px-4 bg-surface/80 backdrop-blur-2xl rounded-t-xl border-t border-white/10 shadow-[0px_-10px_40px_rgba(27,48,34,0.08)] md:hidden">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold Active: translate-y-[-2px] transition-transform" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">Moods</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-caps text-label-caps mt-1">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</a>
+</nav>
+<!-- Detail View (Bottom Sheet) -->
+<div class="fixed inset-0 bg-primary/20 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300" id="detail-sheet-backdrop" onclick="closeDetails()"></div>
+<div class="fixed bottom-0 left-0 right-0 bg-surface rounded-t-[40px] z-[70] bottom-sheet max-h-[90vh] overflow-y-auto" id="detail-sheet">
+<div class="w-16 h-1 bg-outline-variant/30 rounded-full mx-auto mt-4 mb-2"></div>
+<div class="relative h-[300px]">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-end photograph of a hidden, misty forest path in the early morning. The light is soft and golden, filtering through ancient pine trees. The atmosphere is secretive and premium, with a deep green and misty beige color palette typical of a luxury travel magazine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0UvvASj8pLxe1aaJXcGSFrujOtp9BlxeT0NadFgYcgGwYTRbCG8hFgRn50jY-LTMh3xsi9WCKJAS0-qOt7-tr2miP3aK7mFf5lkYtz-Dj6j-CqJb9ykfAs7a_JMq2sqiWuw6SCQYjzopzFTvzm5By3GKUcMKFJwP_3l7CNsS3kQBLx2vvEffhokdZVD8U94PopO9x0Rv6RbX_XSzMB0YY_PzawyPrBxcQT4mh5R8QUAmD_qfLeC8cDDJjnvm1S5fE5R-mvhxMkYUE"/>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-xl p-3 rounded-full text-white" onclick="closeDetails()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-tertiary-container font-label-caps text-label-caps tracking-widest uppercase mb-2 block">Secret Grove</span>
+<h2 class="font-display-lg text-display-lg text-primary">The Hushed Grove</h2>
+</div>
+<button class="bg-secondary-container p-4 rounded-full text-primary hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<p class="text-on-surface-variant font-body-lg mb-8 leading-relaxed">
+                Nestled behind the old stone bridge, The Hushed Grove is a sanctuary of ancient trees and soft moss. Few travelers venture here, making it the perfect spot for deep thought and creative inspiration. The canopy creates a natural cathedral where the light dances in golden pillars.
+            </p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-low p-6 rounded-2xl border border-white/40">
+<span class="material-symbols-outlined text-tertiary-container mb-2">schedule</span>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">BEST TIME</h4>
+<p class="font-body-md text-primary font-bold">Dusk</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl border border-white/40">
+<span class="material-symbols-outlined text-tertiary-container mb-2">tips_and_updates</span>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">EXPLORER TIPS</h4>
+<p class="font-body-md text-primary font-bold">Wear boots</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-4 mb-12">
+<button class="flex-1 bg-primary text-white py-5 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-3">
+                    GET DIRECTIONS <span class="material-symbols-outlined">directions</span>
+</button>
+<button class="flex-1 border-2 border-primary text-primary py-5 rounded-full font-label-caps text-label-caps tracking-widest hover:bg-primary/5 transition-colors flex items-center justify-center gap-3">
+                    ADD TO JOURNAL <span class="material-symbols-outlined">edit_note</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function openDetails() {
+            document.getElementById('detail-sheet').classList.add('active');
+            document.getElementById('detail-sheet-backdrop').classList.remove('pointer-events-none');
+            document.getElementById('detail-sheet-backdrop').classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetails() {
+            document.getElementById('detail-sheet').classList.remove('active');
+            document.getElementById('detail-sheet-backdrop').classList.add('pointer-events-none');
+            document.getElementById('detail-sheet-backdrop').classList.remove('opacity-100');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add subtle parallax to map
+        window.addEventListener('scroll', () => {
+            const map = document.querySelector('section img');
+            const scroll = window.pageYOffset;
+            if (map) {
+                map.style.transform = `translateY(${scroll * 0.2}px)`;
+            }
+        });
+    </script>
+</body></html>

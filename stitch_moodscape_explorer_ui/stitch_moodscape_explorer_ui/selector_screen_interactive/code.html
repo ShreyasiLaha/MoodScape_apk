@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoodScape - Discover Your Atmosphere</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474743",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed": "#e5e2dd",
+                        "surface-dim": "#dcd9d9",
+                        "secondary-fixed-dim": "#c9c6c2",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "inverse-primary": "#b4cdb8",
+                        "on-background": "#1b1c1c",
+                        "on-surface-variant": "#434843",
+                        "surface-variant": "#e4e2e1",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#0b2013",
+                        "surface": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "tertiary": "#735c00",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d0e9d4",
+                        "primary-container": "#1b3022",
+                        "tertiary-container": "#cba72f",
+                        "on-secondary-fixed": "#1c1c19",
+                        "surface-container": "#f0eded",
+                        "inverse-on-surface": "#f3f0f0",
+                        "outline-variant": "#c3c8c1",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#5f5e5b",
+                        "primary": "#061b0e",
+                        "outline": "#737973",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-secondary-container": "#656461",
+                        "on-primary-container": "#819986",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "secondary-container": "#e5e2dd",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-container-high": "#eae7e7",
+                        "surface-tint": "#4d6453"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    },
+                    "keyframes": {
+                        "pulse-soft": {
+                            "0%, 100%": { backgroundColor: "rgba(255, 218, 214, 0.5)" },
+                            "50%": { backgroundColor: "rgba(255, 218, 214, 0.8)" },
+                        },
+                        "shimmer": {
+                            "0%": { backgroundPosition: "-200% 0" },
+                            "100%": { backgroundPosition: "200% 0" }
+                        },
+                        "slide-up-spring": {
+                            "0%": { transform: "translate(-50%, 150%)" },
+                            "100%": { transform: "translate(-50%, 0)" }
+                        }
+                    },
+                    "animation": {
+                        "pulse-soft": "pulse-soft 3s ease-in-out infinite",
+                        "shimmer": "shimmer 2s infinite linear",
+                        "slide-up-spring": "slide-up-spring 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-shadow {
+            box-shadow: 0px 10px 40px rgba(27, 48, 34, 0.08);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .mood-card.active, .companion-chip.active, .time-card.active {
+            border-color: #061b0e !important;
+            background-color: #f0f4f1 !important;
+        }
+        .interactive-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: scale(1.05);
+            background-color: #ffffff;
+            box-shadow: 0px 15px 45px rgba(27, 48, 34, 0.12);
+        }
+        .interactive-card:active {
+            transform: scale(0.98);
+        }
+        .shimmer-btn {
+            background: linear-gradient(90deg, #061b0e 0%, #1b3022 45%, #364c3c 50%, #1b3022 55%, #061b0e 100%);
+            background-size: 200% 100%;
+        }
+        #summary-bar {
+            transform: translate(-50%, 150%);
+        }
+        #summary-bar.visible {
+            animation: slide-up-spring 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-sm z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu</span>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">MoodScape</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</div>
+</header>
+<main class="pt-16 pb-32">
+<!-- Emergency SOS Banner -->
+<div class="animate-pulse-soft px-margin-mobile md:px-margin-desktop py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Emergency services are one tap away.</p>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-8 space-y-12">
+<!-- Section 1: Location Picker -->
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-700">
+<h2 class="font-headline-sm text-headline-sm mb-4">Where does the fog lead?</h2>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">location_on</span>
+</div>
+<input class="w-full bg-surface-container-low border-b-2 border-outline/20 focus:border-tertiary-container outline-none py-4 pl-12 pr-4 font-body-lg text-body-lg transition-colors bg-misty-beige rounded-t-lg" placeholder="Current Location" type="text" value="Portland, OR"/>
+</div>
+</section>
+<!-- Section 2: Mood Cards -->
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-sm text-headline-sm">Select your Resonance</h2>
+<span class="font-label-caps text-label-caps text-outline">SCROLL TO EXPLORE</span>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-6 hide-scrollbar px-1 -mx-1">
+<!-- Mood Card 1: Calm -->
+<button class="mood-card interactive-card min-w-[160px] md:min-w-[200px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-[#E5E2DD] card-shadow text-left group" onclick="selectMood(this, 'Calm')">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-4 border border-outline/10">
+<img alt="Calm icon" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcAo1VEMKxRjULfBVXsSlyDMYEAiyNfVPj35ovc6XTKVcK1xyh07siGEA5iHfXZ4V2OfSakuxjT-SR7qzPOTAV59aD5ikLYF-txwvI6Kri5AiQyiQ1kk6N8K1OymAXHSsBsZZqy5QJbzUtXkmmW1cS6T8Ja-X-Hwy3vc_GOgTH-nfqIW3YA3fD3aC2Bb4SHTz8X14_k7qaMAbq3HpsYTCdc58HNN1yN7MEFuEvMQkfLFCpj0AVU_91Bhmb47nArKsbjjXlUxKDuMLW"/>
+</div>
+<p class="font-headline-sm text-headline-sm block">Calm</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-primary transition-colors">SERENE • STILL</p>
+</button>
+<!-- Mood Card 2: Energetic -->
+<button class="mood-card interactive-card active min-w-[160px] md:min-w-[200px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-[#E5E2DD] card-shadow text-left group" onclick="selectMood(this, 'Energetic')">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-4 border border-outline/10">
+<img alt="Energetic icon" class="w-full h-auto object-cover translate-x-[-25%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcAo1VEMKxRjULfBVXsSlyDMYEAiyNfVPj35ovc6XTKVcK1xyh07siGEA5iHfXZ4V2OfSakuxjT-SR7qzPOTAV59aD5ikLYF-txwvI6Kri5AiQyiQ1kk6N8K1OymAXHSsBsZZqy5QJbzUtXkmmW1cS6T8Ja-X-Hwy3vc_GOgTH-nfqIW3YA3fD3aC2Bb4SHTz8X14_k7qaMAbq3HpsYTCdc58HNN1yN7MEFuEvMQkfLFCpj0AVU_91Bhmb47nArKsbjjXlUxKDuMLW"/>
+</div>
+<p class="font-headline-sm text-headline-sm block">Energetic</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-primary transition-colors">VITAL • BOLD</p>
+</button>
+<!-- Mood Card 3: Secretive -->
+<button class="mood-card interactive-card min-w-[160px] md:min-w-[200px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-[#E5E2DD] card-shadow text-left group" onclick="selectMood(this, 'Secretive')">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-4 border border-outline/10">
+<img alt="Secretive icon" class="w-full h-auto object-cover translate-x-[-50%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcAo1VEMKxRjULfBVXsSlyDMYEAiyNfVPj35ovc6XTKVcK1xyh07siGEA5iHfXZ4V2OfSakuxjT-SR7qzPOTAV59aD5ikLYF-txwvI6Kri5AiQyiQ1kk6N8K1OymAXHSsBsZZqy5QJbzUtXkmmW1cS6T8Ja-X-Hwy3vc_GOgTH-nfqIW3YA3fD3aC2Bb4SHTz8X14_k7qaMAbq3HpsYTCdc58HNN1yN7MEFuEvMQkfLFCpj0AVU_91Bhmb47nArKsbjjXlUxKDuMLW"/>
+</div>
+<p class="font-headline-sm text-headline-sm block">Secretive</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-primary transition-colors">HIDDEN • MYSTIC</p>
+</button>
+<!-- Mood Card 4: Social -->
+<button class="mood-card interactive-card min-w-[160px] md:min-w-[200px] flex-shrink-0 p-6 rounded-[24px] bg-white border border-[#E5E2DD] card-shadow text-left group" onclick="selectMood(this, 'Social')">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-4 border border-outline/10">
+<img alt="Social icon" class="w-full h-auto object-cover translate-x-[-75%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcAo1VEMKxRjULfBVXsSlyDMYEAiyNfVPj35ovc6XTKVcK1xyh07siGEA5iHfXZ4V2OfSakuxjT-SR7qzPOTAV59aD5ikLYF-txwvI6Kri5AiQyiQ1kk6N8K1OymAXHSsBsZZqy5QJbzUtXkmmW1cS6T8Ja-X-Hwy3vc_GOgTH-nfqIW3YA3fD3aC2Bb4SHTz8X14_k7qaMAbq3HpsYTCdc58HNN1yN7MEFuEvMQkfLFCpj0AVU_91Bhmb47nArKsbjjXlUxKDuMLW"/>
+</div>
+<p class="font-headline-sm text-headline-sm block">Social</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-primary transition-colors">SHARED • WARM</p>
+</button>
+</div>
+</section>
+<!-- Section 3: Companion & Section 4: Time of Day (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
+<h2 class="font-headline-sm text-headline-sm mb-6">With whom?</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="companion-chip interactive-card py-4 px-2 rounded-xl border border-[#E5E2DD] bg-white text-center transition-all group" onclick="selectChip(this, 'companion')">
+<span class="material-symbols-outlined block mb-2 text-outline group-hover:text-primary">person</span>
+<span class="font-label-caps text-label-caps">SOLO</span>
+</button>
+<button class="companion-chip interactive-card active py-4 px-2 rounded-xl border border-primary bg-primary-fixed text-center transition-all group" onclick="selectChip(this, 'companion')">
+<span class="material-symbols-outlined block mb-2 text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-caps text-label-caps text-primary">PARTNER</span>
+</button>
+<button class="companion-chip interactive-card py-4 px-2 rounded-xl border border-[#E5E2DD] bg-white text-center transition-all group" onclick="selectChip(this, 'companion')">
+<span class="material-symbols-outlined block mb-2 text-outline group-hover:text-primary">group</span>
+<span class="font-label-caps text-label-caps">FRIENDS</span>
+</button>
+</div>
+</section>
+<section class="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
+<h2 class="font-headline-sm text-headline-sm mb-6">At what hour?</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="time-card interactive-card relative overflow-hidden h-20 rounded-xl cursor-pointer group border-2 border-transparent" onclick="selectTime(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-[#FFD088] to-[#E9C349] opacity-20"></div>
+<div class="absolute inset-0 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-tertiary">wb_twilight</span>
+<span class="font-label-caps text-label-caps">DAWN</span>
+</div>
+</div>
+<div class="time-card interactive-card active relative overflow-hidden h-20 rounded-xl cursor-pointer group border-2 border-primary" onclick="selectTime(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-[#E4E2E1] to-[#DCD9D9] opacity-20"></div>
+<div class="absolute inset-0 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+<span class="font-label-caps text-label-caps">NOON</span>
+</div>
+</div>
+<div class="time-card interactive-card relative overflow-hidden h-20 rounded-xl cursor-pointer group border-2 border-transparent" onclick="selectTime(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-[#1B3022] to-[#061B0E] opacity-20"></div>
+<div class="absolute inset-0 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-outline">nights_stay</span>
+<span class="font-label-caps text-label-caps">DUSK</span>
+</div>
+</div>
+<div class="time-card interactive-card relative overflow-hidden h-20 rounded-xl cursor-pointer group border-2 border-transparent" onclick="selectTime(this)">
+<div class="absolute inset-0 bg-black/80"></div>
+<div class="absolute inset-0 flex items-center justify-center gap-2 text-white">
+<span class="material-symbols-outlined">bedtime</span>
+<span class="font-label-caps text-label-caps">MIDNIGHT</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Summary Bar & CTA -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-xl z-40 visible" id="summary-bar">
+<div class="glass-panel rounded-full px-6 py-4 flex items-center justify-between card-shadow">
+<div class="flex items-center gap-2 overflow-hidden" id="summary-chips">
+<span class="bg-primary text-white px-3 py-1 rounded-full text-[10px] font-label-caps whitespace-nowrap">PORTLAND</span>
+<span class="bg-primary-fixed text-primary px-3 py-1 rounded-full text-[10px] font-label-caps whitespace-nowrap" id="mood-summary">ENERGETIC</span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-label-caps whitespace-nowrap" id="companion-summary">PARTNER</span>
+</div>
+<button class="shimmer-btn animate-shimmer text-white px-6 py-2 rounded-full font-label-caps text-[12px] transition-all active:scale-95 shadow-lg">
+            FIND HIDDEN PLACES
+        </button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center py-3 px-4 bg-surface/80 backdrop-blur-2xl border-t border-white/10 shadow-[0px_-10px_40px_rgba(27,48,34,0.08)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-transform cursor-pointer">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps mt-1">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold active:translate-y-[-2px] transition-transform cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">Moods</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-transform cursor-pointer">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-caps text-label-caps mt-1">Journal</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-transform cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</div>
+</nav>
+<script>
+    let hasInteracted = false;
+
+    function triggerInteraction() {
+        if (!hasInteracted) {
+            document.getElementById('summary-bar').classList.add('visible');
+            hasInteracted = true;
+        }
+    }
+
+    function selectMood(el, mood) {
+        triggerInteraction();
+        document.querySelectorAll('.mood-card').forEach(card => {
+            card.classList.remove('active');
+        });
+        el.classList.add('active');
+        document.getElementById('mood-summary').innerText = mood.toUpperCase();
+    }
+
+    function selectChip(el, type) {
+        triggerInteraction();
+        const chips = el.parentElement.querySelectorAll('.companion-chip');
+        chips.forEach(c => {
+            c.classList.remove('active');
+            const icon = c.querySelector('.material-symbols-outlined');
+            icon.style.fontVariationSettings = "'FILL' 0";
+            c.querySelector('span:not(.material-symbols-outlined)').classList.remove('text-primary');
+        });
+        el.classList.add('active');
+        const activeIcon = el.querySelector('.material-symbols-outlined');
+        activeIcon.style.fontVariationSettings = "'FILL' 1";
+        el.querySelector('span:not(.material-symbols-outlined)').classList.add('text-primary');
+        
+        if (type === 'companion') {
+            document.getElementById('companion-summary').innerText = el.querySelector('span:not(.material-symbols-outlined)').innerText;
+        }
+    }
+
+    function selectTime(el) {
+        triggerInteraction();
+        const cards = el.parentElement.querySelectorAll('.time-card');
+        cards.forEach(c => {
+            c.classList.remove('active');
+        });
+        el.classList.add('active');
+    }
+
+    // Initialize visibility based on default selections
+    window.addEventListener('DOMContentLoaded', () => {
+        // Since there are default active states in the HTML, we can trigger the animation
+        setTimeout(() => {
+            document.getElementById('summary-bar').classList.add('visible');
+            hasInteracted = true;
+        }, 800);
+    });
+</script>
+</body></html>

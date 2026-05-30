@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoodScape | Safety &amp; Contacts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .misty-overlay {
+            background: radial-gradient(circle at center, transparent 0%, rgba(27, 48, 34, 0.05) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474743",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed": "#e5e2dd",
+                        "surface-dim": "#dcd9d9",
+                        "secondary-fixed-dim": "#c9c6c2",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "inverse-primary": "#b4cdb8",
+                        "on-background": "#1b1c1c",
+                        "on-surface-variant": "#434843",
+                        "surface-variant": "#e4e2e1",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#0b2013",
+                        "surface": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "tertiary": "#735c00",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d0e9d4",
+                        "primary-container": "#1b3022",
+                        "tertiary-container": "#cba72f",
+                        "on-secondary-fixed": "#1c1c19",
+                        "surface-container": "#f0eded",
+                        "inverse-on-surface": "#f3f0f0",
+                        "outline-variant": "#c3c8c1",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#5f5e5b",
+                        "primary": "#061b0e",
+                        "outline": "#737973",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-secondary-container": "#656461",
+                        "on-primary-container": "#819986",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "secondary-container": "#e5e2dd",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-container-high": "#eae7e7",
+                        "surface-tint": "#4d6453"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface min-h-screen overflow-hidden">
+<!-- Atmospheric Background -->
+<div class="fixed inset-0 z-0">
+<img alt="Ancient forest in mist" class="w-full h-full object-cover filter blur-md scale-110" data-alt="A cinematic, high-quality photograph of an ancient forest at dawn. The scene is filled with a dense, silvery mist weaving through tall, dark pine trees. The lighting is soft and ethereal, capturing a serene and mysterious mood. The visual style is premium and editorial, featuring a muted natural palette of deep greens and misty beiges that evoke a sense of calm and discovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCltscwkVA76KCPRevZwhipT05j6m-CbcLFr788nxi5o-EaTw-lSfvQevaSs4DJv-NZZWki55MQ6wqEsSliHziZzUQyhtgX9J2oJ_JYpq4ExQu6VT9OBhjiouRL1PCpTCT7wCNzSAAB5NZaCwE7SlpfcTd6z7PtsNwR2fBgr6j3mS6iGn6Tw2JesJGY_E_R5Ij1ShyO3tvACzdj16oNJe21E5RAL9nWLs054fwRs21Q7E6lSpV6b-fgIxRIMTFKzVdX420Wtg-8O0sg"/>
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-sm"></div>
+<div class="absolute inset-0 misty-overlay"></div>
+</div>
+<!-- Top Navigation Anchor (As requested by hierarchy) -->
+<header class="fixed top-0 w-full bg-surface/70 dark:bg-surface-container-highest/70 backdrop-blur-xl text-primary dark:text-primary-fixed-dim z-50 shadow-sm border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">menu</span>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">MoodScape</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">bookmark</span>
+</div>
+</header>
+<!-- Settings Modal Canvas -->
+<main class="relative z-10 flex items-center justify-center min-h-screen px-margin-mobile">
+<div class="glass-panel w-full max-w-[560px] rounded-[24px] shadow-[0px_10px_40px_rgba(27,48,34,0.08)] overflow-hidden transition-all duration-500 transform scale-100 opacity-100 p-8 md:p-12">
+<!-- Header -->
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Safety &amp; Contacts</h2>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<!-- Microcopy -->
+<div class="mb-8 p-4 bg-primary-fixed/30 rounded-xl flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">info</span>
+<p class="text-body-md text-on-primary-fixed-variant">
+                    Your safety is our priority. Contacts will be notified only during SOS.
+                </p>
+</div>
+<!-- Form Content -->
+<form class="space-y-6">
+<!-- Emergency Contact Section -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Emergency Contact 1</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="relative">
+<label class="absolute -top-2.5 left-3 px-1 bg-surface-container-lowest text-[10px] font-semibold text-outline tracking-wider uppercase">Name</label>
+<input class="w-full bg-surface-container-lowest border-b-2 border-secondary/20 focus:border-tertiary-container focus:ring-0 px-4 py-3 rounded-t-lg text-body-md transition-all outline-none" placeholder="Enter contact name" type="text" value="Elena Vance"/>
+</div>
+<div class="relative">
+<label class="absolute -top-2.5 left-3 px-1 bg-surface-container-lowest text-[10px] font-semibold text-outline tracking-wider uppercase">Phone</label>
+<input class="w-full bg-surface-container-lowest border-b-2 border-secondary/20 focus:border-tertiary-container focus:ring-0 px-4 py-3 rounded-t-lg text-body-md transition-all outline-none" placeholder="+1 (000) 000-0000" type="tel" value="+1 (555) 924-1021"/>
+</div>
+</div>
+</div>
+<!-- PIN Section -->
+<div class="space-y-4 pt-4 border-t border-secondary/10">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Cancellation Security</h3>
+<div class="relative max-w-[200px]">
+<label class="absolute -top-2.5 left-3 px-1 bg-surface-container-lowest text-[10px] font-semibold text-outline tracking-wider uppercase">Safety PIN</label>
+<input class="w-full bg-surface-container-lowest border-b-2 border-secondary/20 focus:border-tertiary-container focus:ring-0 px-4 py-3 rounded-t-lg text-body-md text-center tracking-[0.5em] transition-all outline-none" maxlength="4" type="password" value="8842"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant/40 text-[20px] cursor-pointer">visibility</span>
+</div>
+<p class="text-[12px] text-on-surface-variant/60 italic">Used to verify identity when cancelling an active SOS alert.</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col md:flex-row gap-4 pt-8">
+<button class="flex-1 border-2 border-tertiary-container text-tertiary font-label-caps text-label-caps py-4 rounded-full hover:bg-tertiary-container/10 transition-all active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">emergency_share</span>
+                        Test Alert
+                    </button>
+<button class="flex-1 bg-primary text-white font-label-caps text-label-caps py-4 rounded-full hover:bg-primary-container shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                        Save Changes
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Bottom Navigation Anchor (Mapped to Settings) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center py-3 px-4 bg-surface/80 dark:bg-surface-container-highest/80 backdrop-blur-2xl border-t border-white/10 shadow-[0px_-10px_40px_rgba(27,48,34,0.08)] md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">Moods</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline-variant/60">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-caps text-label-caps">Journal</span>
+</div>
+<!-- Active Tab: Settings -->
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:translate-y-[-2px] transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</div>
+</nav>
+<!-- Interaction Script -->
+<script>
+        // Simple visual feedback for button clicks
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.innerText.includes('Save')) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+                    setTimeout(() => {
+                        this.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Saved';
+                        setTimeout(() => this.innerHTML = originalText, 2000);
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body></html>
