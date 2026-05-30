@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:url_launcher/url_launcher.dart';
+import '../utils/external_launcher.dart';
 
 import '../models/location_data.dart';
 import '../models/sos_contact.dart';
@@ -98,10 +98,7 @@ class SosService {
 
     if (phones.isEmpty) return;
 
-    final sms = Uri.parse('sms:$phones?body=${Uri.encodeComponent(body)}');
-    if (await canLaunchUrl(sms)) {
-      await launchUrl(sms);
-    }
+    await launchSmsUri(phones: phones, body: body);
   }
 
   void dispose() {

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 import '../app/theme.dart';
 import '../models/place.dart';
 import '../providers/app_state.dart';
+import '../utils/external_launcher.dart';
 import '../utils/mood_mapper.dart';
 import 'favorite_heart_button.dart';
 import 'moodscape_cached_image.dart';
@@ -97,12 +96,19 @@ class _PlaceDetailContent extends StatelessWidget {
   final ScrollController? scrollController;
   final bool showDragHandle;
 
-  Future<void> _directions() async {
-    final uri = Uri.parse(
-      'https://www.google.com/maps/dir/?api=1&destination=${place.coordinate.latitude},${place.coordinate.longitude}',
+  Future<void> _openDirections(BuildContext context) async {
+    final ok = await openMapDirections(
+      latitude: place.coordinate.latitude,
+      longitude: place.coordinate.longitude,
+      label: place.name,
     );
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!context.mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open Maps. Install Google Maps or try again.'),
+        ),
+      );
     }
   }
 
@@ -231,7 +237,7 @@ class _PlaceDetailContent extends StatelessWidget {
                 children: [
                   Expanded(
                     child: FilledButton.icon(
-                      onPressed: _directions,
+                      onPressed: () => _openDirections(context),
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         minimumSize: const Size.fromHeight(52),
